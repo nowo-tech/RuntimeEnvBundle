@@ -1,4 +1,4 @@
-# CI: tests on PHP 8.2–8.5 × Symfony 7.4, 8.1 (minimum minors per REQ-SF-002).
+# CI: tests on PHP 8.2–8.5 (forward-compat.yml adds PHP 8.6 and Symfony 8.2) × Symfony 7.4, 8.1 (minimum minors per REQ-SF-002).
 # Release (incl. latest) is created by release.yml on tag push (v*).
 name: CI
 

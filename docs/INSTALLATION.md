@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- PHP `>=8.2 <8.6`
+- PHP `>=8.2 <8.7`
 - Symfony `^7.4 || ^8.0`
 - Doctrine ORM + DoctrineBundle
 - [`nowo-tech/doctrine-encrypt-bundle`](https://github.com/nowo-tech/DoctrineEncryptBundle) `^2.2` (hard dependency)

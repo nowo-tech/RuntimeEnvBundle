@@ -60,7 +60,7 @@ nowo_runtime_env:
 
 ## Requirements
 
-- PHP >= 8.2, < 8.6
+- PHP >= 8.2, < 8.7
 - Symfony 7.4, 8.0, or 8.1 (see `composer.json`; CI exercises 7.4, 8.0, and 8.1)
 - Doctrine ORM + Doctrine Bundle
 - [`nowo-tech/doctrine-encrypt-bundle`](https://packagist.org/packages/nowo-tech/doctrine-encrypt-bundle) (Halite recommended)
