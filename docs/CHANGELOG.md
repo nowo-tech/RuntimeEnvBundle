@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 and a
   forward-compatibility workflow runs PHP 8.6 / Symfony 8.1 and PHP 8.5 / Symfony 8.2 cells.
+- Demo: Symfony 8.2.
 
 ## [1.10.0] - 2026-11-27
 
