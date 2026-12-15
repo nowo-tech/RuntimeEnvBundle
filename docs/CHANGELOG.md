@@ -37,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **Runtime settings (REQ-RUNTIME-004).** `docs/CONFIGURATION.md` documents that no option is DB-capable: this bundle is the runtime-setting store, and its options are bootstrap, compile-time or security switches. Documentation only; no code, no behaviour change.
+
 ## [1.10.1] - 2026-12-13
 
 ### Changed
