@@ -92,6 +92,24 @@ nowo_ui_kit:
 Tailwind and Foundation work the same way (`css_framework: tailwind` / `foundation`); the manage pages never hard-code
 framework classes. The form fields use the host form theme (`twig.form_themes`).
 
+## Runtime settings (REQ-RUNTIME-004)
+
+Runtime settings: none DB-capable; all env-only because this bundle is the runtime-setting store itself. Its options
+decide whether the store, its tables, routes, access control and read-only query providers exist, so they are needed
+before the database is available and a value kept in the store could not safely configure the store. The bundle exposes
+its variables to other bundles through `nowo-tech/runtime-setting-contract` (see `runtime_setting.enabled`); it does not
+consume that contract for itself.
+
+| Key | Type | Class | DB-capable | Why |
+|-----|------|-------|------------|-----|
+| `enabled`, `web_ui.enabled`, `panel.enabled`, `runtime_setting.enabled` | bool | compile and bootstrap switch | no | Decide whether services, routes and mappings exist |
+| `table_prefix`, `database.entity_manager`, `database.transaction` | string / enum | bootstrap | no | Database mapping, needed before the database is read |
+| `providers.<name>.*` | mixed | bootstrap (DSN-adjacent) | no | Connection id and literal SQL, checked at container build |
+| `security.access_roles`, `security.access_checker`, `security.allow_unauthenticated` | mixed | security control | no | Access control (REQ-UI-002), refused when unsafe |
+| `web_ui.path_prefix`, `panel.path_prefix`, `web_ui.templates.*`, `web_ui.layout_template`, `css_framework`, `icon_set` | string | compile-time (routes, templates) | no | Routes and templates exist at container build |
+| `web_ui.list_page_size` | int 1-500 | UI | no (owner question) | Kept env-only: the manage UI must stay usable when the store is unreachable |
+| `conflict_response.status`, `conflict_response.retry_after` | int / null | conflict answer | no (owner question) | Kept env-only: the answer to a database lock conflict must not need a database read |
+
 ## Example
 
 ```yaml
