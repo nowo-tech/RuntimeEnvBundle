@@ -5,6 +5,7 @@
 - [Threat model](#threat-model)
 - [Defaults](#defaults)
 - [REQ-SEC-004 (AI security audit)](#req-sec-004-ai-security-audit)
+  - [2026-11-15 audit QT (1.6.0, runtime-setting adapter, PR #39)](#2026-11-15-audit-qt-160-runtime-setting-adapter-pr-39)
 - [Residual](#residual)
 - [Reporting a vulnerability](#reporting-a-vulnerability)
 - [Release security checklist (12.4.1)](#release-security-checklist-1241)
