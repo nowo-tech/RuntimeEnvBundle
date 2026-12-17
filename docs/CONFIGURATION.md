@@ -1,5 +1,16 @@
 # Configuration
 
+## Table of contents
+
+- [Reference](#configuration)
+  - [Deprecated keys (removed in 2.0)](#deprecated-keys-removed-in-20)
+- [FormKit profile](#formkit-profile)
+- [Look and feel (UiKit page contract)](#look-and-feel-uikit-page-contract)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
+- [Example](#example)
+- [DBAL query providers (1.10)](#dbal-query-providers-110)
+- [Encryption](#encryption)
+
 Alias: `nowo_runtime_env`
 
 | Key | Default | Description |
