@@ -109,6 +109,27 @@ final class EncryptedReadKeepsRowsTest extends TestCase
     }
 
     /**
+     * Host code that sets a value on the entity without touch(): saved, and open edit pages become stale, but
+     * `updated_at` keeps its time (UPGRADING).
+     */
+    public function testAValueSetWithoutTouchIsSavedAndKeepsTheTimestamp(): void
+    {
+        $container = $this->boot();
+        $manager   = $this->manager($container);
+        $before    = $this->rows($manager);
+
+        $this->reload($manager, 'API_TOKEN')->setValue('set-by-the-host');
+        $manager->flush();
+
+        $after = $this->rows($manager);
+        self::assertSame($before['OTHER_TOKEN'], $after['OTHER_TOKEN']);
+        self::assertStringEndsWith('<ENC>', (string) $after['API_TOKEN']['value']);
+        self::assertSame((int) $before['API_TOKEN']['row_version'] + 1, (int) $after['API_TOKEN']['row_version']);
+        self::assertSame(self::STORED_UPDATED_AT, $after['API_TOKEN']['updated_at']);
+        self::assertSame('set-by-the-host', $this->reload($manager, 'API_TOKEN')->getValue());
+    }
+
+    /**
      * Two encrypted variables stored by an earlier request, `updated_at` in the past.
      */
     private function boot(): ContainerInterface

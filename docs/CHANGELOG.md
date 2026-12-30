@@ -39,7 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Requires `nowo-tech/doctrine-encrypt-bundle` ^2.15 (was ^2.2). See [UPGRADING](UPGRADING.md#unreleased).
+- Requires `nowo-tech/doctrine-encrypt-bundle` ^2.15 (was ^2.2): versions below 2.15.0 are affected by its published
+  advisory GHSA-v33q-g7pg-w74v. See [UPGRADING](UPGRADING.md#unreleased).
 - `RuntimeEnvVariable::setValue()` no longer changes `updatedAt`; code that sets a value directly on the entity calls
   the new `RuntimeEnvVariable::touch()` as well. `RuntimeEnvWriter` does it for you.
 
@@ -48,7 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Reading variables no longer writes them.** A flush after a request had read the variables updated `updated_at` of
   every loaded row and advanced its row version, so an edit page opened before could be refused as stale although nobody
   had saved the variable, and a host transaction runner refused the entity manager because of pending changes. Only a
-  real change of a variable updates its row now.
+  save updates its row now.
 
 ### Documentation
 

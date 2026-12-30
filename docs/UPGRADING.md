@@ -50,7 +50,10 @@
 
 ## Unreleased
 
-- **`nowo-tech/doctrine-encrypt-bundle` ^2.15 is required** (was ^2.2). Update both together:
+- **`nowo-tech/doctrine-encrypt-bundle` ^2.15 is required** (was ^2.2): versions below 2.15.0 are affected by its
+  published advisory
+  [GHSA-v33q-g7pg-w74v](https://github.com/nowo-tech/DoctrineEncryptBundle/security/advisories/GHSA-v33q-g7pg-w74v).
+  Update both together:
 
   ```bash
   composer update nowo-tech/runtime-env-bundle nowo-tech/doctrine-encrypt-bundle
@@ -64,6 +67,10 @@
   ```php
   $variable->setValue($value)->touch();
   ```
+
+  Without it the value is saved and the row version advances, but `updated_at` keeps its previous time.
+- **Old `updated_at` values.** A value stored before this version may show the time of a read instead of the last save.
+  It cannot be corrected afterwards; the next save of the variable sets it.
 
 No migration.
 
