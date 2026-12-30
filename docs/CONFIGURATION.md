@@ -113,7 +113,7 @@ consume that contract for itself.
 
 | Key | Type | Default | Secret | Env-only | Why env-only |
 | --- | --- | --- | --- | --- | --- |
-| `enabled`, `web_ui.enabled` | bool | `true` | no | yes | compile-time and bootstrap switch: whether the bag, the services and the manage routes exist |
+| `enabled`, `web_ui.enabled` | bool | `true` | no | yes | compile-time and bootstrap switch: `enabled: false` makes the bag (and its Twig helpers) return nothing; `web_ui.enabled: false` removes the manage routes, controller and access subscriber |
 | `runtime_setting.enabled` | bool | `false` | no | yes | compile-time and bootstrap switch: whether the store serves other bundles; adds columns and a table to the mapping |
 | `table_prefix`, `database.entity_manager`, `database.transaction` | string / string / enum | `runtime_env` / `default` / `bundle` | no | yes | bootstrap: database mapping and write mode, needed before the database is read |
 | `providers.<name>.connection`, `.sql` | string | required | no (a connection name and literal SQL) | yes | **security control** and bootstrap: which database a provider reads and with which query, checked when the container is built |
