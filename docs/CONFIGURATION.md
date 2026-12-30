@@ -111,15 +111,23 @@ before the database is available and a value kept in the store could not safely 
 its variables to other bundles through `nowo-tech/runtime-setting-contract` (see `runtime_setting.enabled`); it does not
 consume that contract for itself.
 
-| Key | Type | Class | DB-capable | Why |
-|-----|------|-------|------------|-----|
-| `enabled`, `web_ui.enabled`, `panel.enabled`, `runtime_setting.enabled` | bool | compile and bootstrap switch | no | Decide whether services, routes and mappings exist |
-| `table_prefix`, `database.entity_manager`, `database.transaction` | string / enum | bootstrap | no | Database mapping, needed before the database is read |
-| `providers.<name>.*` | mixed | bootstrap (DSN-adjacent) | no | Connection id and literal SQL, checked at container build |
-| `security.access_roles`, `security.access_checker`, `security.allow_unauthenticated` | mixed | security control | no | Access control (REQ-UI-002), refused when unsafe |
-| `web_ui.path_prefix`, `panel.path_prefix`, `web_ui.templates.*`, `web_ui.layout_template`, `css_framework`, `icon_set` | string | compile-time (routes, templates) | no | Routes and templates exist at container build |
-| `web_ui.list_page_size` | int 1-500 | UI | no (owner question) | Kept env-only: the manage UI must stay usable when the store is unreachable |
-| `conflict_response.status`, `conflict_response.retry_after` | int / null | conflict answer | no (owner question) | Kept env-only: the answer to a database lock conflict must not need a database read |
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `enabled`, `web_ui.enabled` | bool | `true` | no | yes | compile-time and bootstrap switch: `enabled: false` makes the bag (and its Twig helpers) return nothing; `web_ui.enabled: false` removes the manage routes, controller and access subscriber |
+| `runtime_setting.enabled` | bool | `false` | no | yes | compile-time and bootstrap switch: whether the store serves other bundles; adds columns and a table to the mapping |
+| `table_prefix`, `database.entity_manager`, `database.transaction` | string / string / enum | `runtime_env` / `default` / `bundle` | no | yes | bootstrap: database mapping and write mode, needed before the database is read |
+| `providers.<name>.connection`, `.sql` | string | required | no (a connection name and literal SQL) | yes | **security control** and bootstrap: which database a provider reads and with which query, checked when the container is built |
+| `providers.<name>.parameters` | map | `{}` | the constants you bind may be; pass those through `%env()%` | yes | **security control**: constants that scope the query |
+| `providers.<name>.value_column`, `.previous_column`, `.previous_expires_column`, `.expires_timezone` | string / string\|null / string\|null / string | `value` / `null` / `null` / `UTC` | no | yes | compile-time wiring: how the result of the query is read |
+| `providers.<name>.max_length`, `.cache_ttl` | int (1–65536, bytes) / int (0–3600, s) | `65536` / `0` | no | yes | **security control**: longest value accepted and how long a value may be served from a shared cache pool |
+| `security.access_roles`, `.access_checker`, `.allow_unauthenticated` | list / string\|null / bool | `[ROLE_ADMIN]` / `null` / `false` | no | yes | **security control**: who may use the manage UI (REQ-UI-002), refused when unsafe |
+| `web_ui.path_prefix`, `.layout_template`, `.templates.<page>` | string\|null / string\|null / map | `null` (`/_runtime_env`) / `null` (`nowo_ui_kit.layouts.admin`) / `{}` | no | yes | compile-time wiring: routes and templates, fixed when the container is built |
+| `web_ui.list_page_size` | int (1–500) | `50` | no | yes | limit of the store's own list; a value kept in the store would configure the screen that repairs the store |
+| `conflict_response.status`, `.retry_after` | enum\|null / int\|null (≥ 0, s) | `null` (transaction-doctrine's value, else `409` / `1`) | no | yes | the answer to a database lock conflict must not need a database read |
+
+The [deprecated keys](#deprecated-keys-removed-in-20) are env-only for the same reason as the key that replaces each of
+them. The values stored in the variables table are not settings of this bundle; they are encrypted, see
+[Encryption](#encryption).
 
 ## Example
 
