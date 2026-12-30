@@ -6,5 +6,5 @@ This repository is prepared for use with [Engram](https://github.com/Gentleman-P
 
 Key references:
 
-- [BUNDLES_STANDARDS_PROMPT](../BUNDLES_STANDARDS_PROMPT.md) (in the parent repo) for bundle structure, Makefile, Docker, docs, and CI.
+- BUNDLES_STANDARDS_PROMPT (in the parent repo) for bundle structure, Makefile, Docker, docs, and CI.
 - This bundle follows the same layout as other Nowo bundles (e.g. TwigInspectorBundle): `src/`, `tests/`, `docs/`, root tooling (PHP-CS-Fixer, Rector, PHPStan, PHPUnit).

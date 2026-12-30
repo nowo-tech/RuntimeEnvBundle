@@ -37,7 +37,7 @@ Maintainers: follow this checklist before creating a new tag.
    If the bundle is developed in a monorepo and released from a separate clone (e.g. `nowo-tech/RuntimeEnvBundle`), run these commands in the clone that is pushed to the release remote.
 
 5. **GitHub release**  
-   The [release workflow](.github/workflows/release.yml) runs on tag push and creates the GitHub Release (including “Latest”) with body from the tag message and [CHANGELOG.md](CHANGELOG.md). No manual draft needed unless you want to edit the notes.
+   The [release workflow](../.github/workflows/release.yml) runs on tag push and creates the GitHub Release (including “Latest”) with body from the tag message and [CHANGELOG.md](CHANGELOG.md). No manual draft needed unless you want to edit the notes.
 
 6. **Packagist**  
    If the package is on [Packagist](https://packagist.org/packages/nowo-tech/runtime-env-bundle), the new tag will be picked up automatically (or use “Update” there).
