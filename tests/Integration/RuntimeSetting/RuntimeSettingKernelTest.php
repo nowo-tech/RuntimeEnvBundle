@@ -104,7 +104,7 @@ final class RuntimeSettingKernelTest extends TestCase
         $id     = spl_object_id($worker->getContainer());
         /** @var MockClock $clock */
         $clock = $worker->getContainer()->get('nowo_runtime_setting.clock');
-        self::assertFalse($worker->getContainer()->has('services_resetter'));
+        self::assertInstanceOf(NoopServicesResetter::class, $worker->getContainer()->get('services_resetter'));
         self::assertInstanceOf(RuntimeEnvSettingStore::class, $this->service($admin, 'test.source'));
 
         $updater = $this->service($admin, 'test.updater');

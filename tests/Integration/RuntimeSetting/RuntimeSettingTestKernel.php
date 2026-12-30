@@ -106,7 +106,7 @@ final class RuntimeSettingTestKernel extends Kernel implements CompilerPassInter
     public function process(ContainerBuilder $container): void
     {
         $container->removeDefinition('messenger.listener.reset_services');
-        $container->removeDefinition('services_resetter');
+        $container->register('services_resetter', NoopServicesResetter::class)->setPublic(true);
     }
 
     private function configureContainer(ContainerConfigurator $container): void
