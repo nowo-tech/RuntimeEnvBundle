@@ -37,8 +37,11 @@ final class RuntimeEnvVariableTest extends TestCase
         self::assertNotSame($initial, $afterName);
 
         self::assertSame($variable, $variable->setValue('rotated'));
-        $afterValue = $variable->getUpdatedAt();
         self::assertSame('rotated', $variable->getValue());
+        self::assertSame($afterName, $variable->getUpdatedAt(), 'the encryption layer writes a loaded value through this setter');
+
+        self::assertSame($variable, $variable->touch());
+        $afterValue = $variable->getUpdatedAt();
         self::assertNotSame($afterName, $afterValue);
 
         self::assertSame($variable, $variable->setDescription('Rotated token'));

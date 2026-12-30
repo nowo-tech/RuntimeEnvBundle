@@ -102,12 +102,14 @@ class RuntimeEnvVariable
         return $this->value;
     }
 
+    /**
+     * Leaves {@see $updatedAt} alone: DoctrineEncryptBundle writes the decrypted value of a loaded row through this
+     * setter, which is not a change of the row. Code that changes the value calls {@see touch()} as well.
+     */
     public function setValue(string $value): self
     {
         // @igor-ignore - Doctrine entity field; instance-scoped, not a shared service.
         $this->value = $value;
-        // @igor-ignore - Doctrine entity field; instance-scoped, not a shared service.
-        $this->updatedAt = new DateTimeImmutable();
 
         return $this;
     }
@@ -145,6 +147,17 @@ class RuntimeEnvVariable
     public function getUpdatedAt(): DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    /**
+     * Records a change of the row (now).
+     */
+    public function touch(): self
+    {
+        // @igor-ignore - Doctrine entity field; instance-scoped, not a shared service.
+        $this->updatedAt = new DateTimeImmutable();
+
+        return $this;
     }
 
     /**
