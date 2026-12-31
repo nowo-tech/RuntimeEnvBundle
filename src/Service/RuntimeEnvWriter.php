@@ -54,7 +54,8 @@ final class RuntimeEnvWriter implements RuntimeEnvWriterInterface
         $variable
             ->setValue($value)
             ->setDescription($description)
-            ->setEnabled($enabled);
+            ->setEnabled($enabled)
+            ->touch();
         if ($this->versions instanceof RuntimeEnvVersionBumper) {
             // 1.6: a plain write replaces the value; a rotated-out previous value is no longer accepted.
             $variable->clearPrevious();

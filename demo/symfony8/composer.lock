@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fc36173516b26571821f3f19b2117a14",
+    "content-hash": "ebc259b97807c2b68048eebaaa8be7b0",
     "packages": [
         {
             "name": "doctrine/collections",
@@ -1167,7 +1167,7 @@
             "require": {
                 "doctrine/doctrine-bundle": "^2.10 || ^3.0",
                 "doctrine/orm": "^2.15 || ^3.0",
-                "nowo-tech/doctrine-encrypt-bundle": "^2.2",
+                "nowo-tech/doctrine-encrypt-bundle": "^2.15",
                 "nowo-tech/form-kit-bundle": "^2.17",
                 "nowo-tech/runtime-setting-contract": "^1.1",
                 "nowo-tech/transaction-contract": "^1.0",
@@ -1195,7 +1195,7 @@
             },
             "require-dev": {
                 "friendsofphp/php-cs-fixer": "^3.0",
-                "igor-php/igor-php": "^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0",
+                "igor-php/igor-php": "^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^0.14.0",
                 "nowo-tech/phpstan-frankenphp": "^1.0",
                 "phpstan/extension-installer": "^1.4",
                 "phpstan/phpstan": "^2.0",

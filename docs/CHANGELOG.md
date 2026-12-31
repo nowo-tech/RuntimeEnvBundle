@@ -37,6 +37,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `nowo-tech/doctrine-encrypt-bundle` ^2.15 (was ^2.2): versions below 2.15.0 are affected by its published
+  advisory GHSA-v33q-g7pg-w74v. See [UPGRADING](UPGRADING.md#unreleased).
+- `RuntimeEnvVariable::setValue()` no longer changes `updatedAt`; code that sets a value directly on the entity calls
+  the new `RuntimeEnvVariable::touch()` as well. `RuntimeEnvWriter` does it for you.
+
+### Fixed
+
+- **Reading variables no longer writes them.** A flush after a request had read the variables updated `updated_at` of
+  every loaded row and advanced its row version, so an edit page opened before could be refused as stale although nobody
+  had saved the variable, and a host transaction runner refused the entity manager because of pending changes. Only a
+  save updates its row now.
+
 ### Documentation
 
 - **Runtime settings (REQ-RUNTIME-004).** `docs/CONFIGURATION.md` documents that no option is DB-capable: this bundle is the runtime-setting store, and its options are bootstrap, compile-time or security switches. Documentation only; no code, no behaviour change.
