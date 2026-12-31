@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.11.0] - 2026-12-31](#1110---2026-12-31)
 - [[1.10.1] - 2026-12-13](#1101---2026-12-13)
 - [[1.10.0] - 2026-11-27](#1100---2026-11-27)
 - [[1.9.0] - 2026-11-22](#190---2026-11-22)
@@ -37,10 +38,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-31
+
 ### Changed
 
 - Requires `nowo-tech/doctrine-encrypt-bundle` ^2.15 (was ^2.2): versions below 2.15.0 are affected by its published
-  advisory GHSA-v33q-g7pg-w74v. See [UPGRADING](UPGRADING.md#unreleased).
+  advisory GHSA-v33q-g7pg-w74v. See [UPGRADING](UPGRADING.md#to-1110).
 - `RuntimeEnvVariable::setValue()` no longer changes `updatedAt`; code that sets a value directly on the entity calls
   the new `RuntimeEnvVariable::touch()` as well. `RuntimeEnvWriter` does it for you.
 
@@ -54,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 
 - **Runtime settings (REQ-RUNTIME-004).** `docs/CONFIGURATION.md` documents that no option is DB-capable: this bundle is the runtime-setting store, and its options are bootstrap, compile-time or security switches. Documentation only; no code, no behaviour change.
+
+[1.11.0]: https://github.com/nowo-tech/RuntimeEnvBundle/releases/tag/v1.11.0
 
 ## [1.10.1] - 2026-12-13
 

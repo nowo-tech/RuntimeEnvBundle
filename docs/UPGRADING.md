@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.11.0](#to-1110)
 - [To 1.10.1](#to-1101)
 - [To 1.10.0](#to-1100)
   - [To 1.10.0](#to-1100-1)
@@ -49,6 +50,14 @@
 - [Getting help](#getting-help)
 
 ## Unreleased
+
+## To 1.11.0
+
+From **1.10.1**:
+
+```bash
+composer update nowo-tech/runtime-env-bundle
+```
 
 - **`nowo-tech/doctrine-encrypt-bundle` ^2.15 is required** (was ^2.2): versions below 2.15.0 are affected by its
   published advisory
